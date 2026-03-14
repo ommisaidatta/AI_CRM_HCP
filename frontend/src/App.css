@@ -1,0 +1,331 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background-color: #0f172a;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1d283a, #020617);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  color: #e5e7eb;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2.4rem;
+  margin: 0 0 0.5rem;
+  color: #f9fafb;
+}
+
+.app-header p {
+  margin: 0;
+  color: #9ca3af;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.card {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(56, 189, 248, 0.16),
+      transparent 50%
+    ),
+    #020617;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 1.5rem 1.75rem;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.8),
+    0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+.card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  color: #f9fafb;
+}
+
+.card p {
+  margin: 0;
+  color: #9ca3af;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #d1d5db;
+  gap: 0.25rem;
+}
+
+.form-grid input,
+.form-grid textarea {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.form-grid input[type="date"],
+.form-grid input[type="time"] {
+  color-scheme: white;
+}
+
+/* Make the calendar/clock icons visible on dark inputs (Chrome/Edge). */
+.form-grid input[type="date"]::-webkit-calendar-picker-indicator,
+.form-grid input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.1);
+  opacity: 0.95;
+}
+
+.form-grid input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.form-grid input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+  color: #6b7280;
+}
+
+.form-grid input:focus,
+.form-grid textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.banner {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.banner-success {
+  background-color: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.5);
+  color: #bbf7d0;
+}
+
+.banner-error {
+  background-color: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.8);
+  color: #fecaca;
+}
+
+button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #0b1120;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.08s ease;
+  box-shadow:
+    0 12px 25px rgba(59, 130, 246, 0.45),
+    0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow:
+    0 6px 15px rgba(59, 130, 246, 0.4),
+    0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: default;
+  box-shadow: none;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.chat-box {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chat-messages {
+  min-height: 220px;
+  max-height: 380px;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(129, 140, 248, 0.18),
+      transparent 55%
+    ),
+    rgba(15, 23, 42, 0.96);
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto;
+}
+
+.chat-message {
+  margin-bottom: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.85rem;
+  max-width: 100%;
+}
+
+.chat-message.user {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.16),
+    rgba(56, 189, 248, 0.06)
+  );
+  align-self: flex-end;
+}
+
+.chat-message.assistant {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.chat-role {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin-bottom: 0.1rem;
+}
+
+.chat-content {
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.structured-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+}
+
+.structured-summary strong {
+  font-weight: 600;
+}
+
+.chat-placeholder {
+  font-size: 0.9rem;
+  color: #6b7280;
+  padding: 0.4rem 0.2rem;
+}
+
+.chat-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  align-items: stretch;
+}
+
+.chat-input-row textarea {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.chat-input-row textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+
+.chat-input-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 1.25rem 1.2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
